@@ -1,0 +1,62 @@
+name: "Index-Now.ru: отправка URL и аудит"
+author: "Index-Now.ru"
+description: "Отправляет измененные URL через облачный API Index-Now.ru, возвращает статусы и при необходимости запускает краулинг-аудит."
+
+branding:
+  icon: "send"
+  color: "red"
+
+inputs:
+  api-token:
+    description: "API-ключ из личного кабинета Index-Now.ru. Передавайте только через GitHub Actions Secret."
+    required: true
+  site-id:
+    description: "UUID сайта в Index-Now.ru."
+    required: true
+  urls:
+    description: "URL через перевод строки или запятую. Можно оставить пустым, если указан url-file."
+    required: false
+  url-file:
+    description: "Путь к UTF-8 файлу со списком URL, по одному на строку."
+    required: false
+  engines:
+    description: "Каналы через запятую. Доступность определяет тариф и настройки сайта."
+    required: false
+    default: "indexnow_org,indexnow_bing,ping"
+  submission-mode:
+    description: "Режим отправки: normal, hard, tier или social."
+    required: false
+    default: "normal"
+  sitemap-id:
+    description: "ID отслеживаемой Sitemap, которую нужно поставить на проверку."
+    required: false
+  start-crawl-audit:
+    description: "Запустить платный облачный краулинг-аудит после отправки URL."
+    required: false
+    default: "false"
+  crawl-max-depth:
+    description: "Максимальная глубина краулинга от 0 до 100."
+    required: false
+    default: "50"
+  api-base-url:
+    description: "Адрес API. Менять следует только для тестового окружения."
+    required: false
+    default: "https://index-now.ru/api/v1"
+  fail-on-api-error:
+    description: "Завершать шаг с ошибкой при отказе API."
+    required: false
+    default: "true"
+
+outputs:
+  submitted:
+    description: "Количество URL, принятых API."
+  submission-ids:
+    description: "JSON-массив идентификаторов отправок."
+  sitemap-check:
+    description: "Результат постановки Sitemap на проверку."
+  crawl-run-id:
+    description: "Идентификатор запущенного краулинг-аудита."
+
+runs:
+  using: "node24"
+  main: "dist/index.js"

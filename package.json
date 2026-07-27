@@ -1,0 +1,30 @@
+{
+  "name": "index-now-ru-github-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Исходный пакет GitHub Action для Index-Now.ru",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://index-now.ru/integrations/github-action",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arseniigruzdev/index-now-ru-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arseniigruzdev/index-now-ru-action/issues"
+  },
+  "keywords": [
+    "github-action",
+    "indexnow",
+    "seo",
+    "sitemap",
+    "crawl-audit"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --platform=node --target=node24 --format=esm --outfile=dist/index.js",
+    "check": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
